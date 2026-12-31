@@ -1,6 +1,6 @@
 # SQL support cases
 
-![A dashboard total of 118500, less 46500 of second copies and 8000 of refunds, gives a correct total of 64000](assets/preview.png)
+![A dashboard total of 118,500 loses 46,500 loaded twice and 8,000 of refunds, leaving the correct 64,000](assets/hero.svg)
 
 [![tests](https://github.com/sur3aa/sql-support-cases/actions/workflows/tests.yml/badge.svg)](https://github.com/sur3aa/sql-support-cases/actions/workflows/tests.yml)
 
