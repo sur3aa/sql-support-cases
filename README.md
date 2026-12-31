@@ -1,5 +1,7 @@
 # SQL support cases
 
+![A dashboard total of 118500, less 46500 of second copies and 8000 of refunds, gives a correct total of 64000](assets/preview.png)
+
 [![tests](https://github.com/sur3aa/sql-support-cases/actions/workflows/tests.yml/badge.svg)](https://github.com/sur3aa/sql-support-cases/actions/workflows/tests.yml)
 
 "The report is wrong" can mean several different things. This project has five versions of that ticket, a small sample database with each fault in it, and the query that finds the cause.
