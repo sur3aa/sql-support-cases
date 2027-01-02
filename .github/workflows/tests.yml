@@ -24,3 +24,5 @@ jobs:
       - run: pip install pytest "psycopg[binary]"
       - run: python -m pytest -q
       - run: python -m big.run
+      - name: Break the queries on purpose
+        run: python tests/break_it.py

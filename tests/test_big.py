@@ -11,7 +11,7 @@ if not os.environ.get("DATABASE_URL"):
 from big.run import HERE, case_files, connect, parts, run_case, run_script  # noqa: E402
 
 REPAIR = (HERE / "repairs/remove_second_load.sql").read_text(encoding="utf-8")
-UNDO = REPAIR.split("-- To undo:")[1].replace("--", "")
+UNDO = REPAIR.split("-- To undo:")[1].split("--\n")[0].replace("--", "")
 
 
 @pytest.fixture(scope="module")

@@ -39,5 +39,8 @@ COMMIT;
 --     (SELECT order_ref FROM big.orders WHERE import_id = 900) ORDER BY 1, 2;
 --
 -- To undo:
---   INSERT INTO big.orders SELECT id, import_id, order_ref, customer_id, cents, status, ordered_at
---   FROM big.removed_orders WHERE ticket = 'TICKET-1';
+--   WITH back AS (DELETE FROM big.removed_orders WHERE ticket = 'TICKET-1' RETURNING *)
+--   INSERT INTO big.orders SELECT id, import_id, order_ref, customer_id, cents, status, ordered_at FROM back;
+--
+-- Undo moves the rows back and leaves no copies behind. If it left them, the next repair would
+-- count them as well, find 1994 instead of 997, and refuse to run.
