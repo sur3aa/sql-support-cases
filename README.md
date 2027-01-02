@@ -36,7 +36,7 @@ Case 09 started as a mistake of mine. I wrote it as a slow query that needed an 
 
 ## Repairing the data
 
-Finding the second copy is the easy half. [This script](big/repairs/remove_second_load.sql) takes an import out again without breaking anything else. It removes only exact copies, because three of them had been refunded since. It keeps what it deletes, and it cancels itself if the counts aren't the ones agreed in the ticket. The tests change the data behind its back in eight ways to check that it does, and then run the undo.
+Finding the second copy is the easy half. [This script](big/repairs/remove_second_load.sql) takes an import out again without breaking anything else. It removes only exact copies, because three of them had been refunded since. It keeps what it deletes, and it cancels itself if the counts aren't the ones agreed in the ticket. The tests change the data behind its back in seven ways to check that it does, and then run the undo.
 
 The first undo had a fault of its own. It put the orders back but left the saved copies behind, so the repair could never be run again: it counted 1,994 rows and refused. Undo now moves the rows, and a test does the repair, the undo and the repair again.
 
